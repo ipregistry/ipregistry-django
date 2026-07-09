@@ -1,7 +1,7 @@
 # Ipregistry Django
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
-[![CI](https://github.com/ipregistry/ipregistry-django/actions/workflows/ci.yml/badge.svg)](https://github.com/ipregistry/ipregistry-django/actions/workflows/ci.yml)
+[![CI](https://github.com/ipregistry/ipregistry-django/actions/workflows/ci.yaml/badge.svg)](https://github.com/ipregistry/ipregistry-django/actions/workflows/ci.yaml)
 [![PyPI](https://img.shields.io/pypi/v/ipregistry-django.svg)](https://pypi.org/project/ipregistry-django/)
 
 The official Django integration for the [Ipregistry](https://ipregistry.co) IP geolocation
