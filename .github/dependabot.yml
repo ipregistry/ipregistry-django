@@ -1,0 +1,14 @@
+version: 2
+updates:
+  - directory: /
+    package-ecosystem: github-actions
+    schedule:
+      interval: weekly
+
+  - directory: /
+    groups:
+      development-dependencies:
+        dependency-type: development
+    package-ecosystem: uv
+    schedule:
+      interval: weekly

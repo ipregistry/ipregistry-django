@@ -1,0 +1,78 @@
+[build-system]
+build-backend = "uv_build"
+requires = ["uv_build>=0.11.0,<0.12.0"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "pytest-django>=4.9",
+    "ruff>=0.15,<0.16",
+]
+
+[project]
+authors = [{ name = "Ipregistry", email = "support@ipregistry.co" }]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Web Environment",
+    "Framework :: Django",
+    "Framework :: Django :: 5.2",
+    "Framework :: Django :: 6.0",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Internet :: WWW/HTTP",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+    "django>=5.2",
+    "ipregistry>=5.0.0,<6.0.0",
+]
+description = "Official Django integration for the Ipregistry IP geolocation and threat data API."
+keywords = [
+    "django",
+    "geoip",
+    "geolocation",
+    "ip",
+    "ip-address",
+    "ip-data",
+    "ip-geolocation",
+    "ipregistry",
+    "middleware",
+    "proxy-detection",
+    "threat-data",
+    "vpn-detection",
+]
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+name = "ipregistry-django"
+readme = "README.md"
+requires-python = ">=3.10"
+version = "1.0.0"
+
+[project.urls]
+Changelog = "https://github.com/ipregistry/ipregistry-django/blob/main/CHANGELOG.md"
+Documentation = "https://ipregistry.co/docs"
+Homepage = "https://ipregistry.co"
+Issues = "https://github.com/ipregistry/ipregistry-django/issues"
+Source = "https://github.com/ipregistry/ipregistry-django"
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "tests.settings"
+addopts = "-ra --ignore=tests/system"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+extend-select = ["I", "UP"]
+select = ["E", "F", "W"]
+
+[tool.uv.build-backend]
+module-root = ""
