@@ -5,7 +5,8 @@
 [![PyPI](https://img.shields.io/pypi/v/ipregistry-django.svg)](https://pypi.org/project/ipregistry-django/)
 
 The official Django integration for the [Ipregistry](https://ipregistry.co) IP geolocation
-and threat data API, built on top of [`ipregistry`](https://github.com/ipregistry/ipregistry-python).
+and threat data API, built on top of
+[`ipregistry-python`](https://github.com/ipregistry/ipregistry-python).
 
 ```python
 def view(request):
