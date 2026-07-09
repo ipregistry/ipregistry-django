@@ -98,7 +98,9 @@ def test_block_and_allow_countries_are_mutually_exclusive(settings):
 @block_threats_settings
 def test_core_threat_gets_403():
     with fake_ipregistry({"*": {"security": {"is_attacker": True}}}):
-        assert get().status_code == 403
+        response = get()
+    assert response.status_code == 403
+    assert b"custom-403" in response.content  # rendered by the project's handler403
 
 
 @block_threats_settings

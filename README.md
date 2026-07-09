@@ -166,8 +166,10 @@ from ipregistry_django.decorators import block_threats
 def view(request): ...
 ```
 
-IPs flagged as threats, attackers or abusers are always blocked with a `403`. Anonymizing
-services (`anonymous`, `proxy`, `relay`, `tor`, `vpn`) are opt-in signals.
+IPs flagged as threats, attackers or abusers are always blocked. Anonymizing services
+(`anonymous`, `proxy`, `relay`, `tor`, `vpn`) are opt-in signals. Blocked requests raise
+`PermissionDenied` — just like `permission_required` — so your project's `handler403` and
+custom 403 template render the response.
 
 For class-based views, use Django's `method_decorator`:
 

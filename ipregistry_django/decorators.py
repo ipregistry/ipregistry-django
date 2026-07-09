@@ -18,6 +18,7 @@ import re
 from functools import wraps
 
 from asgiref.sync import iscoroutinefunction
+from django.core.exceptions import PermissionDenied
 
 from . import conf
 from .middleware import blocked_response, country_code, should_fail_closed
@@ -51,13 +52,16 @@ def block_countries(*codes: str):
 
 
 def block_threats(*signals: str):
-    """Block visitors flagged as threats with a 403 response.
+    """Block visitors flagged as threats by raising ``PermissionDenied`` (403).
 
     Threats, attackers and abusers are always blocked. Pass extra signals to
     also block anonymizing services::
 
         @block_threats("proxy", "tor", "vpn")
         def view(request): ...
+
+    Raising ``PermissionDenied`` means the project's ``handler403`` and custom
+    403 template render the response, exactly like ``permission_required``.
     """
     normalized = tuple(str(signal).lower() for signal in signals)
     for signal in normalized:
@@ -71,7 +75,7 @@ def block_threats(*signals: str):
         if should_fail_closed(request):
             return blocked_response("Service Unavailable", 503)
         if info is not None and is_threat(info, **{signal: True for signal in normalized}):
-            return blocked_response("Forbidden", 403)
+            raise PermissionDenied("Blocked by Ipregistry threat detection.")
         return None
 
     return _gate(check)

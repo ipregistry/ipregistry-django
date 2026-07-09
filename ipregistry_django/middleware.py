@@ -15,7 +15,7 @@ limitations under the License.
 """
 
 from asgiref.sync import iscoroutinefunction, markcoroutinefunction
-from django.core.exceptions import ImproperlyConfigured
+from django.core.exceptions import ImproperlyConfigured, PermissionDenied
 from django.http import HttpRequest, HttpResponse
 from django.utils.functional import SimpleLazyObject
 
@@ -133,6 +133,9 @@ class BlockThreatsMiddleware(_BaseIpregistryMiddleware):
     ``IPREGISTRY["BLOCK_THREATS"] = ["proxy", "tor", ...]`` to also block
     anonymizing services. Unknown visitors pass through (fail-open), unless
     ``FAIL_OPEN`` is False and the lookup failed, in which case they get a 503.
+
+    Blocked requests raise ``PermissionDenied``, so the project's ``handler403``
+    and custom 403 template render the response.
     """
 
     def process(self, request, resolve):
@@ -148,7 +151,7 @@ class BlockThreatsMiddleware(_BaseIpregistryMiddleware):
             return None
 
         if is_threat(info, **{signal: True for signal in signals}):
-            return blocked_response("Forbidden", 403)
+            raise PermissionDenied("Blocked by Ipregistry threat detection.")
         return None
 
 

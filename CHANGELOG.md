@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Threat blocking (middleware and decorator) now raises `PermissionDenied` instead of
+  returning a plain-text response, so the project's `handler403` and custom 403 template
+  render blocked requests, consistent with `permission_required`.
+- The testing fake's assertion helpers raise explicit `AssertionError`s, so they keep
+  working when Python runs with the `-O` flag.
+
 ## [1.0.0] - 2026-07-09
 
 ### Added

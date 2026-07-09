@@ -127,32 +127,38 @@ class IpregistryFake:
     # -- assertions -----------------------------------------------------
 
     def assert_looked_up(self, ip: str) -> None:
-        assert ip in self.lookups, f"Expected a lookup for {ip}, got: {self.lookups or 'none'}."
+        if ip not in self.lookups:
+            raise AssertionError(f"Expected a lookup for {ip}, got: {self.lookups or 'none'}.")
 
     def assert_looked_up_times(self, ip: str, times: int) -> None:
         actual = self.lookups.count(ip)
-        assert actual == times, f"Expected {times} lookup(s) for {ip}, got {actual}."
+        if actual != times:
+            raise AssertionError(f"Expected {times} lookup(s) for {ip}, got {actual}.")
 
     def assert_not_looked_up(self, ip: str) -> None:
-        assert ip not in self.lookups, f"Unexpected lookup for {ip}."
+        if ip in self.lookups:
+            raise AssertionError(f"Unexpected lookup for {ip}.")
 
     def assert_nothing_looked_up(self) -> None:
-        assert not self.lookups, f"Unexpected lookups: {self.lookups}."
-        assert not self.origin_lookups, f"Unexpected origin lookups: {self.origin_lookups}."
+        if self.lookups:
+            raise AssertionError(f"Unexpected lookups: {self.lookups}.")
+        if self.origin_lookups:
+            raise AssertionError(f"Unexpected origin lookups: {self.origin_lookups}.")
 
     def assert_origin_looked_up(self, times: int | None = None) -> None:
         if times is None:
-            assert self.origin_lookups, "Expected at least one origin lookup, got none."
-        else:
-            assert self.origin_lookups == times, (
-                f"Expected {times} origin lookup(s), got {self.origin_lookups}."
-            )
+            if not self.origin_lookups:
+                raise AssertionError("Expected at least one origin lookup, got none.")
+        elif self.origin_lookups != times:
+            raise AssertionError(f"Expected {times} origin lookup(s), got {self.origin_lookups}.")
 
     def assert_user_agents_parsed(self, *user_agents: str) -> None:
         for user_agent in user_agents:
-            assert user_agent in self.parsed_user_agents, (
-                f"Expected {user_agent!r} to be parsed, got: {self.parsed_user_agents or 'none'}."
-            )
+            if user_agent not in self.parsed_user_agents:
+                raise AssertionError(
+                    f"Expected {user_agent!r} to be parsed, "
+                    f"got: {self.parsed_user_agents or 'none'}."
+                )
 
     # -- internals ------------------------------------------------------
 

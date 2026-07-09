@@ -38,6 +38,13 @@ async def async_guarded_view(request):
     return HttpResponse("ok")
 
 
+def permission_denied_view(request, exception):
+    return HttpResponse("custom-403", status=403)
+
+
+handler403 = permission_denied_view
+
+
 def plain_view(request):
     return HttpResponse("ok")
 

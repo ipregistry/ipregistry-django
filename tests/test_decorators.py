@@ -41,7 +41,9 @@ def test_unknown_country_fails_open():
 
 def test_block_threats_blocks_opted_in_signal():
     with fake_ipregistry({"*": {"security": {"is_proxy": True}}}):
-        assert get("/guarded/").status_code == 403
+        response = get("/guarded/")
+    assert response.status_code == 403
+    assert b"custom-403" in response.content  # rendered by the project's handler403
 
 
 def test_block_threats_always_blocks_core_signals():
