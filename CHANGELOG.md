@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-07-09
+
 ### Changed
 
 - Threat blocking (middleware and decorator) now raises `PermissionDenied` instead of
@@ -37,5 +39,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `IPREGISTRY_BASE_URL` environment fallbacks, including the `"eu"` base URL shortcut,
   trusted proxy header, development IP and fail-open/fail-closed behavior.
 
-[Unreleased]: https://github.com/ipregistry/ipregistry-django/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/ipregistry/ipregistry-django/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/ipregistry/ipregistry-django/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/ipregistry/ipregistry-django/releases/tag/v1.0.0
