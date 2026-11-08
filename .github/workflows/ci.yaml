@@ -20,12 +20,17 @@ jobs:
           - { django: "5.2", python: "3.11" }
           - { django: "5.2", python: "3.12" }
           - { django: "5.2", python: "3.13" }
+          - { django: "5.2", python: "3.14" }
           - { django: "6.0", python: "3.12" }
           - { django: "6.0", python: "3.13" }
           - { django: "6.0", python: "3.14" }
+          - { django: "6.1", python: "3.12" }
+          - { django: "6.1", python: "3.13" }
+          - { django: "6.1", python: "3.14" }
+          - { django: "6.1", python: "3.15" }
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v8.3.2
+      - uses: astral-sh/setup-uv@v10.3.3
         with:
           python-version: ${{ matrix.python }}
       - name: Install dependencies
@@ -40,7 +45,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v8.3.2
+      - uses: astral-sh/setup-uv@v10.3.3
         with:
           python-version: "3.10"
       - name: Install lowest direct dependency versions
@@ -53,7 +58,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v8.3.2
+      - uses: astral-sh/setup-uv@v10.3.3
       - name: Build sdist and wheel
         run: uv build
       - name: Check the wheel installs
